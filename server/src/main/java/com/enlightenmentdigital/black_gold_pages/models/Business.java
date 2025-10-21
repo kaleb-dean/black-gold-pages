@@ -12,13 +12,11 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
-import lombok.Data;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Data
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter
@@ -41,6 +39,8 @@ public class Business {
     private String phone;
     @Nullable
     private String email;
+    @Nullable 
+    private String branding;
     @Nullable
     private List<String> imgs;
     @Nullable

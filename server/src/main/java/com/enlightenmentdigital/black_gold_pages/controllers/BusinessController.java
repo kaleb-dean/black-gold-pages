@@ -26,7 +26,9 @@ public class BusinessController {
     
     @GetMapping("/{id}")
     public ResponseEntity<Business> findById(@PathVariable Integer id) {
-        return businessService.findById(id);
+        return businessService.findById(id)
+        .map(ResponseEntity::ok)
+        .orElse(ResponseEntity.notFound().build()); 
     }
 
     @GetMapping("/tags")

@@ -9,5 +9,4 @@ public class BlackGoldPagesApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(BlackGoldPagesApplication.class, args);
 	}
-
 }

@@ -1,6 +1,7 @@
 package com.enlightenmentdigital.black_gold_pages.services;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -22,10 +23,8 @@ public class BusinessService {
         return businessRepository.findAll();
     }
 
-    public ResponseEntity<Business> findById(Integer id) {
-        return businessRepository.findById(id)
-            .map(ResponseEntity::ok)
-            .orElse(ResponseEntity.notFound().build());
+    public Optional<Business> findById(Integer id) {
+        return businessRepository.findById(id);
     }
 
     public List<Business> tagSearch(List<String> tags) {
@@ -34,7 +33,6 @@ public class BusinessService {
 
     public Business create(Business info) {
         Business business = new Business();
-        System.out.println(business.getId());
 
         if (info.getName() != null) business.setName(info.getName());
         if (info.getDescription() != null)business.setDescription(info.getDescription());
